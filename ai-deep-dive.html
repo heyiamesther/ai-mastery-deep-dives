@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Qinyi Huang (Esther)">
+<meta name="dcterms.date" content="2026-05-29">
+
+<title>AI-Supported Learning and Traditional Write-to-Learn Methods</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="deep dive 3rd draft_files/libs/clipboard/clipboard.min.js"></script>
+<script src="deep dive 3rd draft_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="deep dive 3rd draft_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="deep dive 3rd draft_files/libs/quarto-html/popper.min.js"></script>
+<script src="deep dive 3rd draft_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="deep dive 3rd draft_files/libs/quarto-html/anchor.min.js"></script>
+<link href="deep dive 3rd draft_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="deep dive 3rd draft_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="deep dive 3rd draft_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="deep dive 3rd draft_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="deep dive 3rd draft_files/libs/bootstrap/bootstrap-8ffd5f67044e5306d9846f29df41dda5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#the-seven-articles-in-this-deep-dive" id="toc-the-seven-articles-in-this-deep-dive" class="nav-link" data-scroll-target="#the-seven-articles-in-this-deep-dive"><span class="header-section-number">1.1</span> The Seven Articles in This Deep Dive</a></li>
+  </ul></li>
+  <li><a href="#key-terms-for-this-deep-dive" id="toc-key-terms-for-this-deep-dive" class="nav-link" data-scroll-target="#key-terms-for-this-deep-dive"><span class="header-section-number">2</span> Key Terms for This Deep Dive</a>
+  <ul class="collapse">
+  <li><a href="#ai-supported-learning" id="toc-ai-supported-learning" class="nav-link" data-scroll-target="#ai-supported-learning"><span class="header-section-number">2.1</span> AI-Supported Learning</a></li>
+  <li><a href="#traditional-write-to-learn-methods" id="toc-traditional-write-to-learn-methods" class="nav-link" data-scroll-target="#traditional-write-to-learn-methods"><span class="header-section-number">2.2</span> Traditional Write-to-Learn Methods</a></li>
+  <li><a href="#cognitive-engagement" id="toc-cognitive-engagement" class="nav-link" data-scroll-target="#cognitive-engagement"><span class="header-section-number">2.3</span> Cognitive Engagement</a></li>
+  <li><a href="#cognitive-offloading" id="toc-cognitive-offloading" class="nav-link" data-scroll-target="#cognitive-offloading"><span class="header-section-number">2.4</span> Cognitive Offloading</a></li>
+  <li><a href="#metacognition-and-metacognitive-laziness" id="toc-metacognition-and-metacognitive-laziness" class="nav-link" data-scroll-target="#metacognition-and-metacognitive-laziness"><span class="header-section-number">2.5</span> Metacognition and Metacognitive Laziness</a></li>
+  <li><a href="#retention-and-transfer" id="toc-retention-and-transfer" class="nav-link" data-scroll-target="#retention-and-transfer"><span class="header-section-number">2.6</span> Retention and Transfer</a></li>
+  <li><a href="#cognitive-ownership" id="toc-cognitive-ownership" class="nav-link" data-scroll-target="#cognitive-ownership"><span class="header-section-number">2.7</span> Cognitive Ownership</a></li>
+  </ul></li>
+  <li><a href="#what-counts-as-real-learning" id="toc-what-counts-as-real-learning" class="nav-link" data-scroll-target="#what-counts-as-real-learning"><span class="header-section-number">3</span> What Counts as Real Learning?</a>
+  <ul class="collapse">
+  <li><a href="#performance-vs.-learning" id="toc-performance-vs.-learning" class="nav-link" data-scroll-target="#performance-vs.-learning"><span class="header-section-number">3.1</span> Performance vs.&nbsp;Learning</a></li>
+  <li><a href="#retention-and-transfer-1" id="toc-retention-and-transfer-1" class="nav-link" data-scroll-target="#retention-and-transfer-1"><span class="header-section-number">3.2</span> Retention and Transfer</a></li>
+  <li><a href="#self-regulated-learning" id="toc-self-regulated-learning" class="nav-link" data-scroll-target="#self-regulated-learning"><span class="header-section-number">3.3</span> Self-Regulated Learning</a></li>
+  <li><a href="#cognitive-ownership-1" id="toc-cognitive-ownership-1" class="nav-link" data-scroll-target="#cognitive-ownership-1"><span class="header-section-number">3.4</span> Cognitive Ownership</a></li>
+  </ul></li>
+  <li><a href="#traditional-write-to-learn-methods-1" id="toc-traditional-write-to-learn-methods-1" class="nav-link" data-scroll-target="#traditional-write-to-learn-methods-1"><span class="header-section-number">4</span> Traditional Write-to-Learn Methods</a>
+  <ul class="collapse">
+  <li><a href="#writing-as-meaning-making" id="toc-writing-as-meaning-making" class="nav-link" data-scroll-target="#writing-as-meaning-making"><span class="header-section-number">4.1</span> Writing as Meaning-Making</a></li>
+  <li><a href="#note-taking-and-generative-processing" id="toc-note-taking-and-generative-processing" class="nav-link" data-scroll-target="#note-taking-and-generative-processing"><span class="header-section-number">4.2</span> Note-Taking and Generative Processing</a></li>
+  <li><a href="#desirable-difficulties" id="toc-desirable-difficulties" class="nav-link" data-scroll-target="#desirable-difficulties"><span class="header-section-number">4.3</span> Desirable Difficulties</a></li>
+  </ul></li>
+  <li><a href="#student-engagement-as-the-key-moderator" id="toc-student-engagement-as-the-key-moderator" class="nav-link" data-scroll-target="#student-engagement-as-the-key-moderator"><span class="header-section-number">5</span> Student Engagement as the Key Moderator</a>
+  <ul class="collapse">
+  <li><a href="#active-engagement-with-ai" id="toc-active-engagement-with-ai" class="nav-link" data-scroll-target="#active-engagement-with-ai"><span class="header-section-number">5.1</span> Active Engagement with AI</a></li>
+  <li><a href="#passive-engagement-with-ai" id="toc-passive-engagement-with-ai" class="nav-link" data-scroll-target="#passive-engagement-with-ai"><span class="header-section-number">5.2</span> Passive Engagement with AI</a></li>
+  <li><a href="#the-main-pedagogical-question" id="toc-the-main-pedagogical-question" class="nav-link" data-scroll-target="#the-main-pedagogical-question"><span class="header-section-number">5.3</span> The Main Pedagogical Question</a></li>
+  </ul></li>
+  <li><a href="#common-ai-learning-pitfalls" id="toc-common-ai-learning-pitfalls" class="nav-link" data-scroll-target="#common-ai-learning-pitfalls"><span class="header-section-number">6</span> Common AI Learning Pitfalls</a>
+  <ul class="collapse">
+  <li><a href="#product-quality-can-hide-weak-learning" id="toc-product-quality-can-hide-weak-learning" class="nav-link" data-scroll-target="#product-quality-can-hide-weak-learning"><span class="header-section-number">6.1</span> Product Quality Can Hide Weak Learning</a></li>
+  <li><a href="#cognitive-offloading-1" id="toc-cognitive-offloading-1" class="nav-link" data-scroll-target="#cognitive-offloading-1"><span class="header-section-number">6.2</span> Cognitive Offloading</a></li>
+  <li><a href="#metacognitive-laziness" id="toc-metacognitive-laziness" class="nav-link" data-scroll-target="#metacognitive-laziness"><span class="header-section-number">6.3</span> Metacognitive Laziness</a></li>
+  <li><a href="#passive-acceptance" id="toc-passive-acceptance" class="nav-link" data-scroll-target="#passive-acceptance"><span class="header-section-number">6.4</span> Passive Acceptance</a></li>
+  <li><a href="#replacement-of-reasoning" id="toc-replacement-of-reasoning" class="nav-link" data-scroll-target="#replacement-of-reasoning"><span class="header-section-number">6.5</span> Replacement of Reasoning</a></li>
+  </ul></li>
+  <li><a href="#what-the-strongest-studies-show" id="toc-what-the-strongest-studies-show" class="nav-link" data-scroll-target="#what-the-strongest-studies-show"><span class="header-section-number">7</span> What the Strongest Studies Show</a></li>
+  <li><a href="#article-1-kreijkes-et-al.-llm-use-and-note-taking" id="toc-article-1-kreijkes-et-al.-llm-use-and-note-taking" class="nav-link" data-scroll-target="#article-1-kreijkes-et-al.-llm-use-and-note-taking"><span class="header-section-number">8</span> Article 1: Kreijkes et al.&nbsp;— LLM Use and Note-Taking</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison" id="toc-study-focus-and-comparison" class="nav-link" data-scroll-target="#study-focus-and-comparison"><span class="header-section-number">8.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found" id="toc-what-the-study-found" class="nav-link" data-scroll-target="#what-the-study-found"><span class="header-section-number">8.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-implications-stated-by-the-authors" id="toc-pedagogical-implications-stated-by-the-authors" class="nav-link" data-scroll-target="#pedagogical-implications-stated-by-the-authors"><span class="header-section-number">8.3</span> Pedagogical Implications Stated by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators" id="toc-what-this-means-for-educators" class="nav-link" data-scroll-target="#what-this-means-for-educators"><span class="header-section-number">8.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation" id="toc-downside-and-limitation" class="nav-link" data-scroll-target="#downside-and-limitation"><span class="header-section-number">8.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway" id="toc-educator-takeaway" class="nav-link" data-scroll-target="#educator-takeaway"><span class="header-section-number">8.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-2-fan-et-al.-better-essays-not-better-transfer" id="toc-article-2-fan-et-al.-better-essays-not-better-transfer" class="nav-link" data-scroll-target="#article-2-fan-et-al.-better-essays-not-better-transfer"><span class="header-section-number">9</span> Article 2: Fan et al.&nbsp;— Better Essays, Not Better Transfer</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-1" id="toc-study-focus-and-comparison-1" class="nav-link" data-scroll-target="#study-focus-and-comparison-1"><span class="header-section-number">9.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-1" id="toc-what-the-study-found-1" class="nav-link" data-scroll-target="#what-the-study-found-1"><span class="header-section-number">9.2</span> What the Study Found</a></li>
+  <li><a href="#implications-for-practice-andor-policy-stated-by-the-authors" id="toc-implications-for-practice-andor-policy-stated-by-the-authors" class="nav-link" data-scroll-target="#implications-for-practice-andor-policy-stated-by-the-authors"><span class="header-section-number">9.3</span> Implications for Practice and/or Policy Stated by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators-1" id="toc-what-this-means-for-educators-1" class="nav-link" data-scroll-target="#what-this-means-for-educators-1"><span class="header-section-number">9.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-1" id="toc-downside-and-limitation-1" class="nav-link" data-scroll-target="#downside-and-limitation-1"><span class="header-section-number">9.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-1" id="toc-educator-takeaway-1" class="nav-link" data-scroll-target="#educator-takeaway-1"><span class="header-section-number">9.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-3-adewale-et-al.-assignment-success-and-independent-mastery" id="toc-article-3-adewale-et-al.-assignment-success-and-independent-mastery" class="nav-link" data-scroll-target="#article-3-adewale-et-al.-assignment-success-and-independent-mastery"><span class="header-section-number">10</span> Article 3: Adewale et al.&nbsp;— Assignment Success and Independent Mastery</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-2" id="toc-study-focus-and-comparison-2" class="nav-link" data-scroll-target="#study-focus-and-comparison-2"><span class="header-section-number">10.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-2" id="toc-what-the-study-found-2" class="nav-link" data-scroll-target="#what-the-study-found-2"><span class="header-section-number">10.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-implications-stated-by-the-authors-1" id="toc-pedagogical-implications-stated-by-the-authors-1" class="nav-link" data-scroll-target="#pedagogical-implications-stated-by-the-authors-1"><span class="header-section-number">10.3</span> Pedagogical Implications Stated by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators-2" id="toc-what-this-means-for-educators-2" class="nav-link" data-scroll-target="#what-this-means-for-educators-2"><span class="header-section-number">10.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-2" id="toc-downside-and-limitation-2" class="nav-link" data-scroll-target="#downside-and-limitation-2"><span class="header-section-number">10.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-2" id="toc-educator-takeaway-2" class="nav-link" data-scroll-target="#educator-takeaway-2"><span class="header-section-number">10.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-4-naz-et-al.-cognitive-ownership-and-reasoning-integrity" id="toc-article-4-naz-et-al.-cognitive-ownership-and-reasoning-integrity" class="nav-link" data-scroll-target="#article-4-naz-et-al.-cognitive-ownership-and-reasoning-integrity"><span class="header-section-number">11</span> Article 4: Naz et al.&nbsp;— Cognitive Ownership and Reasoning Integrity</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-3" id="toc-study-focus-and-comparison-3" class="nav-link" data-scroll-target="#study-focus-and-comparison-3"><span class="header-section-number">11.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-3" id="toc-what-the-study-found-3" class="nav-link" data-scroll-target="#what-the-study-found-3"><span class="header-section-number">11.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-implications-stated-by-the-authors-2" id="toc-pedagogical-implications-stated-by-the-authors-2" class="nav-link" data-scroll-target="#pedagogical-implications-stated-by-the-authors-2"><span class="header-section-number">11.3</span> Pedagogical Implications Stated by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators-3" id="toc-what-this-means-for-educators-3" class="nav-link" data-scroll-target="#what-this-means-for-educators-3"><span class="header-section-number">11.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-3" id="toc-downside-and-limitation-3" class="nav-link" data-scroll-target="#downside-and-limitation-3"><span class="header-section-number">11.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-3" id="toc-educator-takeaway-3" class="nav-link" data-scroll-target="#educator-takeaway-3"><span class="header-section-number">11.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-5-siddiqui-et-al.-designing-ai-to-support-the-writing-process" id="toc-article-5-siddiqui-et-al.-designing-ai-to-support-the-writing-process" class="nav-link" data-scroll-target="#article-5-siddiqui-et-al.-designing-ai-to-support-the-writing-process"><span class="header-section-number">12</span> Article 5: Siddiqui et al.&nbsp;— Designing AI to Support the Writing Process</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-4" id="toc-study-focus-and-comparison-4" class="nav-link" data-scroll-target="#study-focus-and-comparison-4"><span class="header-section-number">12.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-4" id="toc-what-the-study-found-4" class="nav-link" data-scroll-target="#what-the-study-found-4"><span class="header-section-number">12.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-design-implication-supported-by-the-authors" id="toc-pedagogical-design-implication-supported-by-the-authors" class="nav-link" data-scroll-target="#pedagogical-design-implication-supported-by-the-authors"><span class="header-section-number">12.3</span> Pedagogical Design Implication Supported by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators-4" id="toc-what-this-means-for-educators-4" class="nav-link" data-scroll-target="#what-this-means-for-educators-4"><span class="header-section-number">12.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-4" id="toc-downside-and-limitation-4" class="nav-link" data-scroll-target="#downside-and-limitation-4"><span class="header-section-number">12.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-4" id="toc-educator-takeaway-4" class="nav-link" data-scroll-target="#educator-takeaway-4"><span class="header-section-number">12.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-6-lindo-and-cutad-self-regulated-learning-and-cognitive-offloading" id="toc-article-6-lindo-and-cutad-self-regulated-learning-and-cognitive-offloading" class="nav-link" data-scroll-target="#article-6-lindo-and-cutad-self-regulated-learning-and-cognitive-offloading"><span class="header-section-number">13</span> Article 6: Lindo and Cutad — Self-Regulated Learning and Cognitive Offloading</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-5" id="toc-study-focus-and-comparison-5" class="nav-link" data-scroll-target="#study-focus-and-comparison-5"><span class="header-section-number">13.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-5" id="toc-what-the-study-found-5" class="nav-link" data-scroll-target="#what-the-study-found-5"><span class="header-section-number">13.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-and-policy-implications-stated-by-the-authors" id="toc-pedagogical-and-policy-implications-stated-by-the-authors" class="nav-link" data-scroll-target="#pedagogical-and-policy-implications-stated-by-the-authors"><span class="header-section-number">13.3</span> Pedagogical and Policy Implications Stated by the Authors</a></li>
+  <li><a href="#what-this-means-for-educators-5" id="toc-what-this-means-for-educators-5" class="nav-link" data-scroll-target="#what-this-means-for-educators-5"><span class="header-section-number">13.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-5" id="toc-downside-and-limitation-5" class="nav-link" data-scroll-target="#downside-and-limitation-5"><span class="header-section-number">13.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-5" id="toc-educator-takeaway-5" class="nav-link" data-scroll-target="#educator-takeaway-5"><span class="header-section-number">13.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#article-7-cordova-et-al.-not-all-chatbots-teach" id="toc-article-7-cordova-et-al.-not-all-chatbots-teach" class="nav-link" data-scroll-target="#article-7-cordova-et-al.-not-all-chatbots-teach"><span class="header-section-number">14</span> Article 7: Cordova et al.&nbsp;— Not All Chatbots Teach</a>
+  <ul class="collapse">
+  <li><a href="#study-focus-and-comparison-6" id="toc-study-focus-and-comparison-6" class="nav-link" data-scroll-target="#study-focus-and-comparison-6"><span class="header-section-number">14.1</span> Study Focus and Comparison</a></li>
+  <li><a href="#what-the-study-found-6" id="toc-what-the-study-found-6" class="nav-link" data-scroll-target="#what-the-study-found-6"><span class="header-section-number">14.2</span> What the Study Found</a></li>
+  <li><a href="#pedagogical-implication-supported-by-the-available-source" id="toc-pedagogical-implication-supported-by-the-available-source" class="nav-link" data-scroll-target="#pedagogical-implication-supported-by-the-available-source"><span class="header-section-number">14.3</span> Pedagogical Implication Supported by the Available Source</a></li>
+  <li><a href="#what-this-means-for-educators-6" id="toc-what-this-means-for-educators-6" class="nav-link" data-scroll-target="#what-this-means-for-educators-6"><span class="header-section-number">14.4</span> What This Means for Educators</a></li>
+  <li><a href="#downside-and-limitation-6" id="toc-downside-and-limitation-6" class="nav-link" data-scroll-target="#downside-and-limitation-6"><span class="header-section-number">14.5</span> Downside and Limitation</a></li>
+  <li><a href="#educator-takeaway-6" id="toc-educator-takeaway-6" class="nav-link" data-scroll-target="#educator-takeaway-6"><span class="header-section-number">14.6</span> Educator Takeaway</a></li>
+  </ul></li>
+  <li><a href="#connecting-the-seven-studies" id="toc-connecting-the-seven-studies" class="nav-link" data-scroll-target="#connecting-the-seven-studies"><span class="header-section-number">15</span> Connecting the Seven Studies</a>
+  <ul class="collapse">
+  <li><a href="#pattern-1-ai-often-improves-immediate-performance" id="toc-pattern-1-ai-often-improves-immediate-performance" class="nav-link" data-scroll-target="#pattern-1-ai-often-improves-immediate-performance"><span class="header-section-number">15.1</span> Pattern 1: AI Often Improves Immediate Performance</a></li>
+  <li><a href="#pattern-2-immediate-performance-is-not-the-same-as-learning" id="toc-pattern-2-immediate-performance-is-not-the-same-as-learning" class="nav-link" data-scroll-target="#pattern-2-immediate-performance-is-not-the-same-as-learning"><span class="header-section-number">15.2</span> Pattern 2: Immediate Performance Is Not the Same as Learning</a></li>
+  <li><a href="#pattern-3-student-engagement-decides-whether-ai-supports-learning" id="toc-pattern-3-student-engagement-decides-whether-ai-supports-learning" class="nav-link" data-scroll-target="#pattern-3-student-engagement-decides-whether-ai-supports-learning"><span class="header-section-number">15.3</span> Pattern 3: Student Engagement Decides Whether AI Supports Learning</a></li>
+  <li><a href="#pattern-4-structured-ai-is-better-than-unguided-ai" id="toc-pattern-4-structured-ai-is-better-than-unguided-ai" class="nav-link" data-scroll-target="#pattern-4-structured-ai-is-better-than-unguided-ai"><span class="header-section-number">15.4</span> Pattern 4: Structured AI Is Better Than Unguided AI</a></li>
+  </ul></li>
+  <li><a href="#best-practices-for-ai-supported-learning" id="toc-best-practices-for-ai-supported-learning" class="nav-link" data-scroll-target="#best-practices-for-ai-supported-learning"><span class="header-section-number">16</span> Best Practices for AI-Supported Learning</a>
+  <ul class="collapse">
+  <li><a href="#use-ai-as-a-scaffold-not-a-substitute" id="toc-use-ai-as-a-scaffold-not-a-substitute" class="nav-link" data-scroll-target="#use-ai-as-a-scaffold-not-a-substitute"><span class="header-section-number">16.1</span> Use AI as a Scaffold, Not a Substitute</a></li>
+  <li><a href="#separate-ai-use-from-note-taking-when-needed" id="toc-separate-ai-use-from-note-taking-when-needed" class="nav-link" data-scroll-target="#separate-ai-use-from-note-taking-when-needed"><span class="header-section-number">16.2</span> Separate AI Use from Note-Taking When Needed</a></li>
+  <li><a href="#teach-students-how-to-engage-in-dialogue-with-ai" id="toc-teach-students-how-to-engage-in-dialogue-with-ai" class="nav-link" data-scroll-target="#teach-students-how-to-engage-in-dialogue-with-ai"><span class="header-section-number">16.3</span> Teach Students How to Engage in Dialogue with AI</a></li>
+  <li><a href="#require-human-reasoning-steps" id="toc-require-human-reasoning-steps" class="nav-link" data-scroll-target="#require-human-reasoning-steps"><span class="header-section-number">16.4</span> Require Human Reasoning Steps</a></li>
+  <li><a href="#redesign-assessment-when-ai-is-available" id="toc-redesign-assessment-when-ai-is-available" class="nav-link" data-scroll-target="#redesign-assessment-when-ai-is-available"><span class="header-section-number">16.5</span> Redesign Assessment When AI Is Available</a></li>
+  <li><a href="#use-process-oriented-ai-support" id="toc-use-process-oriented-ai-support" class="nav-link" data-scroll-target="#use-process-oriented-ai-support"><span class="header-section-number">16.6</span> Use Process-Oriented AI Support</a></li>
+  <li><a href="#require-verification-and-reflection" id="toc-require-verification-and-reflection" class="nav-link" data-scroll-target="#require-verification-and-reflection"><span class="header-section-number">16.7</span> Require Verification and Reflection</a></li>
+  <li><a href="#use-student-ai-interaction-data-carefully-and-ethically" id="toc-use-student-ai-interaction-data-carefully-and-ethically" class="nav-link" data-scroll-target="#use-student-ai-interaction-data-carefully-and-ethically"><span class="header-section-number">16.8</span> Use Student-AI Interaction Data Carefully and Ethically</a></li>
+  <li><a href="#teach-ai-literacy-as-learning-behavior" id="toc-teach-ai-literacy-as-learning-behavior" class="nav-link" data-scroll-target="#teach-ai-literacy-as-learning-behavior"><span class="header-section-number">16.9</span> Teach AI Literacy as Learning Behavior</a></li>
+  </ul></li>
+  <li><a href="#a-practical-answer-to-brother-heads-question" id="toc-a-practical-answer-to-brother-heads-question" class="nav-link" data-scroll-target="#a-practical-answer-to-brother-heads-question"><span class="header-section-number">17</span> A Practical Answer to Brother Head’s Question</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">18</span> Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">19</span> References</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="deep-dive-3rd-draft.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">AI-Supported Learning and Traditional Write-to-Learn Methods</h1>
+<p class="subtitle lead">A Deep Dive into Student Engagement, Retention, Cognitive Ownership, and Teaching Practice</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Qinyi Huang (Esther) </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">May 29, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="introduction" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<p>Generative AI is changing how students read, write, study, and complete assignments. Tools like ChatGPT can explain hard ideas, summarize long readings, generate drafts, give feedback, and help students organize their thoughts. Because of this, it is easy to assume that AI-supported learning is simply faster and better than traditional learning. However, Brother Head’s question asks something deeper: <strong>When should students learn by writing their own thoughts, and when should they use AI to support their learning?</strong></p>
+<p>This deep dive argues that AI-supported learning and traditional write-to-learn methods should not be treated as interchangeable. AI is helpful when it supports access, clarification, feedback, brainstorming, revision, and organization. However, traditional writing, note-taking, and independent thinking remain essential when the goal is durable learning, retention, transfer, cognitive engagement, and ownership. The strongest answer is not “AI or no AI.” The better answer is:</p>
+<blockquote class="blockquote">
+<p><strong>AI should support student thinking, not replace it.</strong></p>
+</blockquote>
+<p>Across the strongest studies, the central issue is not simply whether students use AI. The more important issue is <strong>how students engage with AI</strong>. AI becomes more educationally valuable when students remain active: asking questions, checking answers, explaining ideas in their own words, revising their thinking, and showing ownership of their reasoning process. In contrast, AI becomes risky when students use it passively, copy AI output, accept suggestions without evaluation, or allow AI to do the main reasoning for them.</p>
+<p>This means the real instructional task is not only to decide whether AI should be allowed. The deeper task is to teach students how to interact with AI in active, reflective, and responsible ways. Students need to learn how to use AI as a thought partner, not as a replacement for their own thinking.</p>
+<section id="the-seven-articles-in-this-deep-dive" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="the-seven-articles-in-this-deep-dive"><span class="header-section-number">1.1</span> The Seven Articles in This Deep Dive</h3>
+<p>This deep dive focuses on seven strong articles:</p>
+<ol type="1">
+<li>Kreijkes et al., <em>Effects of LLM Use and Note-Taking on Reading Comprehension and Memory</em></li>
+<li>Fan et al., <em>Beware of Metacognitive Laziness</em></li>
+<li>Adewale et al., <em>Pedagogy with Generative Artificial Intelligence</em></li>
+<li>Naz et al., <em>Preserving Cognitive Ownership in Higher Education</em></li>
+<li>Siddiqui et al., <em>AI in the Writing Process</em></li>
+<li>Lindo and Cutad, <em>Impact of Generative AI on Self-Regulated Learning and Cognitive Offloading</em></li>
+<li>Cordova et al., <em>Not All Chatbots Teach</em></li>
+</ol>
+<p>These seven articles were selected because they do not only ask whether AI helps students produce better work. Together, they examine the outcomes that matter most for educators: comprehension, delayed memory, writing quality, knowledge gain, transfer, independent performance, self-regulated learning, cognitive ownership, writer agency, and the design of AI-supported learning activities.</p>
+</section>
+</section>
+<section id="key-terms-for-this-deep-dive" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="key-terms-for-this-deep-dive"><span class="header-section-number">2</span> Key Terms for This Deep Dive</h2>
+<section id="ai-supported-learning" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="ai-supported-learning"><span class="header-section-number">2.1</span> AI-Supported Learning</h3>
+<p><strong>AI-supported learning</strong> means students use generative AI as part of a learning activity. AI may explain a concept, answer questions, offer feedback, support revision, guide problem-solving, or help students organize ideas.</p>
+<p>AI-supported learning is not automatically good or bad. Its value depends on whether students remain mentally active.</p>
+</section>
+<section id="traditional-write-to-learn-methods" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="traditional-write-to-learn-methods"><span class="header-section-number">2.2</span> Traditional Write-to-Learn Methods</h3>
+<p><strong>Traditional write-to-learn methods</strong> are activities in which students use writing to develop understanding. These include note-taking, summarizing in one’s own words, reflection writing, outlining, drafting, explaining, revising, and retrieving ideas from memory.</p>
+<p>The purpose is not only to create text. The purpose is to make students process and construct meaning for themselves.</p>
+</section>
+<section id="cognitive-engagement" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="cognitive-engagement"><span class="header-section-number">2.3</span> Cognitive Engagement</h3>
+<p><strong>Cognitive engagement</strong> means the student is mentally working with the material: selecting important ideas, making connections, asking questions, evaluating information, explaining meaning, and revising understanding.</p>
+<p>A student can appear busy while doing little cognitive work. For example, copying an AI-generated summary into notes may produce a page of writing, but it may not require the student to build understanding.</p>
+</section>
+<section id="cognitive-offloading" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="cognitive-offloading"><span class="header-section-number">2.4</span> Cognitive Offloading</h3>
+<p><strong>Cognitive offloading</strong> means moving part of a thinking task to an external tool. Some offloading is useful. A spell-checker or calendar can reduce low-level burden. However, offloading becomes risky when students give away the core reasoning, explaining, organizing, or problem-solving that the learning task is meant to develop.</p>
+</section>
+<section id="metacognition-and-metacognitive-laziness" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="metacognition-and-metacognitive-laziness"><span class="header-section-number">2.5</span> Metacognition and Metacognitive Laziness</h3>
+<p><strong>Metacognition</strong> means thinking about one’s own learning: planning, monitoring understanding, evaluating choices, and deciding what to do next.</p>
+<p><strong>Metacognitive laziness</strong> happens when students rely on AI feedback or output without carefully checking it, questioning it, or thinking through why a change should be made. The student may improve the assignment but fail to strengthen the thinking process.</p>
+</section>
+<section id="retention-and-transfer" class="level3" data-number="2.6">
+<h3 data-number="2.6" class="anchored" data-anchor-id="retention-and-transfer"><span class="header-section-number">2.6</span> Retention and Transfer</h3>
+<p><strong>Retention</strong> means remembering and using learning later.</p>
+<p><strong>Transfer</strong> means applying what was learned in a new situation or a different task.</p>
+<p>These outcomes matter because AI can sometimes improve an immediate product without improving what students can remember or do independently later.</p>
+</section>
+<section id="cognitive-ownership" class="level3" data-number="2.7">
+<h3 data-number="2.7" class="anchored" data-anchor-id="cognitive-ownership"><span class="header-section-number">2.7</span> Cognitive Ownership</h3>
+<p><strong>Cognitive ownership</strong> means the student remains responsible for the reasoning behind the work. AI may help a student brainstorm or revise, but the student should still be able to explain the argument, defend the choices, and show that the thinking belongs to them.</p>
+</section>
+</section>
+<section id="what-counts-as-real-learning" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="what-counts-as-real-learning"><span class="header-section-number">3</span> What Counts as Real Learning?</h2>
+<p>Before comparing AI-supported learning with traditional write-to-learn methods, it is important to define what “learning” means. A student may complete an assignment successfully but still fail to develop lasting knowledge. A polished final product is not always proof of deep learning. Real learning should include understanding, retention, transfer, self-regulation, and the ability to explain one’s own reasoning.</p>
+<section id="performance-vs.-learning" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="performance-vs.-learning"><span class="header-section-number">3.1</span> Performance vs.&nbsp;Learning</h3>
+<p>A major theme across these studies is the difference between performance and learning. <strong>Performance</strong> is what students can produce during or right after a task. <strong>Learning</strong> is what remains after the task is over.</p>
+<p>If a student uses AI to write a strong paragraph, the paragraph may be clear and well organized. But the deeper question is whether the student can explain the idea later, apply it in a new context, or complete a similar task without AI.</p>
+<p>This distinction matters because AI can improve performance without always improving learning. Fan et al.&nbsp;found that students using ChatGPT showed stronger essay score improvement, but they did not show stronger knowledge gain or knowledge transfer. Adewale et al.&nbsp;showed a similar split: students with AI access performed better on assignments, but students without AI performed better on a closed-book final exam.</p>
+<p>For educators, this means that a polished take-home assignment is no longer enough by itself to show that learning happened. AI makes it easier for product quality to hide weak understanding.</p>
+</section>
+<section id="retention-and-transfer-1" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="retention-and-transfer-1"><span class="header-section-number">3.2</span> Retention and Transfer</h3>
+<p>Retention and transfer show whether learning lasts beyond the immediate activity. Kreijkes et al.&nbsp;is especially helpful here. Although the study focuses on reading comprehension and note-taking rather than essay quality, it directly tests whether LLM use can replace or support a traditional learning process.</p>
+<p>Students who took notes, either alone or together with LLM use, performed better on delayed comprehension and retention than students who only used the LLM. This suggests that traditional generative processes such as note-taking still matter because they force students to reconstruct information for themselves.</p>
+<p>Students may feel that they understand something when AI explains it clearly. But if they do not write, retrieve, apply, or explain that information themselves, the learning may not last.</p>
+</section>
+<section id="self-regulated-learning" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="self-regulated-learning"><span class="header-section-number">3.3</span> Self-Regulated Learning</h3>
+<p><strong>Self-regulated learning</strong> means students can plan, monitor, and evaluate their own learning. They know what they understand, what they do not understand, and what action they should take next.</p>
+<p>AI can support self-regulated learning when students use it carefully. Lindo and Cutad found that structured GenAI use with plan, monitor, and evaluate prompts was associated with stronger self-regulated learning. However, they also found that greater cognitive offloading was connected to weaker delayed retention.</p>
+<p>This creates an important tension. AI may help students regulate learning if it is used for questioning, checking, and reflection. But it may weaken learning if students use it to avoid thinking through problems themselves.</p>
+</section>
+<section id="cognitive-ownership-1" class="level3" data-number="3.4">
+<h3 data-number="3.4" class="anchored" data-anchor-id="cognitive-ownership-1"><span class="header-section-number">3.4</span> Cognitive Ownership</h3>
+<p>Cognitive ownership asks whether the student’s work reflects the student’s own reasoning. Naz et al.&nbsp;is important because it shifts the conversation beyond plagiarism. The issue is not only whether wording is copied. The deeper issue is whether students still own the thinking process.</p>
+<p>A student may use AI ethically and still lose ownership if AI creates the main reasoning. Another student may use AI ethically and keep ownership if AI only helps clarify, question, or revise the student’s own ideas.</p>
+<p>For educators, this means AI policy should not only say what tool is allowed. It should explain what intellectual work must remain with the student.</p>
+</section>
+</section>
+<section id="traditional-write-to-learn-methods-1" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="traditional-write-to-learn-methods-1"><span class="header-section-number">4</span> Traditional Write-to-Learn Methods</h2>
+<p>Traditional write-to-learn methods include note-taking, reflection writing, outlining, drafting, summarizing, and explaining ideas in one’s own words. These methods may feel slower and harder than using AI, but that difficulty is often part of why they help students learn.</p>
+<section id="writing-as-meaning-making" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="writing-as-meaning-making"><span class="header-section-number">4.1</span> Writing as Meaning-Making</h3>
+<p>Writing is not just a way to communicate finished ideas. It is also a way to create and clarify ideas. When students write, they must choose words, organize relationships, make claims, and connect evidence. This process forces the mind to slow down and work with the material.</p>
+<p>Siddiqui et al.&nbsp;helps explain this point. The study treats writing as a cognitive process of meaning-making, not just text generation. This is why a simple chat-based AI tool can be risky: it may generate text so quickly that students skip the thinking process. By contrast, a process-oriented AI tool can support writing without taking over the student’s reasoning.</p>
+<p>Many students think the goal of writing is simply to “get the paper done.” In write-to-learn, the process of writing is part of the learning. Students learn while they struggle to explain, choose evidence, and revise unclear thinking. If AI replaces these steps, the final product may improve while the learning process becomes weaker.</p>
+</section>
+<section id="note-taking-and-generative-processing" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="note-taking-and-generative-processing"><span class="header-section-number">4.2</span> Note-Taking and Generative Processing</h3>
+<p>Note-taking is a learning activity because students must select, organize, and restate information. This makes note-taking <strong>generative</strong>: the student does not simply receive information; the student reconstructs it.</p>
+<p>Kreijkes et al.&nbsp;found that note-taking supported delayed comprehension and retention better than LLM use alone. Students often liked the LLM more and found it more helpful, but their positive feelings did not match the stronger delayed-learning outcome produced by note-taking.</p>
+<p>This does not mean AI has no place in reading or studying. AI may help students understand a confusing word, idea, or connection. But students still need to do something with that explanation. They need to turn it into their own notes, their own words, and their own mental structure.</p>
+</section>
+<section id="desirable-difficulties" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="desirable-difficulties"><span class="header-section-number">4.3</span> Desirable Difficulties</h3>
+<p>Some learning activities feel harder because they require effortful thinking. This kind of difficulty can be useful. When students retrieve, explain, connect, and revise ideas themselves, they may build stronger memory and deeper understanding.</p>
+<p>AI can reduce difficulty, which is not always bad. It can make complex material more accessible, especially for students facing language barriers or unclear readings. However, if AI removes too much of the student’s mental effort, it can weaken learning.</p>
+<p>For educators, the goal is not to make learning effortless. The goal is to remove unnecessary confusion while preserving the productive difficulty of explaining, applying, evaluating, and remembering.</p>
+</section>
+</section>
+<section id="student-engagement-as-the-key-moderator" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="student-engagement-as-the-key-moderator"><span class="header-section-number">5</span> Student Engagement as the Key Moderator</h2>
+<p>The strongest studies suggest that student engagement is the key moderator in AI-supported learning. AI is not automatically helpful or harmful. Its effect depends on whether students use it in ways that preserve active thinking.</p>
+<section id="active-engagement-with-ai" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="active-engagement-with-ai"><span class="header-section-number">5.1</span> Active Engagement with AI</h3>
+<p>Active engagement means students do more than ask for a finished answer. They ask questions, compare ideas, challenge explanations, check accuracy, and connect the AI response to their own understanding.</p>
+<p>An actively engaged student might ask AI:</p>
+<ul>
+<li>Can you explain this idea in simpler words?</li>
+<li>What part of my argument is weak?</li>
+<li>What evidence would support this claim?</li>
+<li>Can you give me a counterargument?</li>
+<li>Does this explanation match the original text?</li>
+<li>What am I misunderstanding?</li>
+<li>Can you quiz me on this concept?</li>
+<li>I think the answer is this. Am I missing something?</li>
+</ul>
+<p>These questions keep the student involved. The student uses AI to think more carefully rather than to avoid thinking.</p>
+</section>
+<section id="passive-engagement-with-ai" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="passive-engagement-with-ai"><span class="header-section-number">5.2</span> Passive Engagement with AI</h3>
+<p>Passive engagement happens when students use AI mainly to receive finished answers. They may ask AI to summarize the reading, write the paragraph, generate the argument, or polish the assignment without doing much thinking themselves.</p>
+<p>This kind of use may save time and produce a better-looking final product. But it can reduce the student’s need to monitor, evaluate, and construct knowledge. This is where cognitive offloading, metacognitive laziness, and loss of ownership become serious problems.</p>
+</section>
+<section id="the-main-pedagogical-question" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="the-main-pedagogical-question"><span class="header-section-number">5.3</span> The Main Pedagogical Question</h3>
+<p>The main pedagogical question is not simply: <strong>Should students use AI?</strong></p>
+<p>The better question is:</p>
+<blockquote class="blockquote">
+<p><strong>What kind of student behavior does this AI activity encourage?</strong></p>
+</blockquote>
+<p>If the AI activity encourages students to ask, explain, verify, revise, and reflect, it may support learning. If it encourages students to copy, accept, submit, and move on, it may weaken learning.</p>
+</section>
+</section>
+<section id="common-ai-learning-pitfalls" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="common-ai-learning-pitfalls"><span class="header-section-number">6</span> Common AI Learning Pitfalls</h2>
+<section id="product-quality-can-hide-weak-learning" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="product-quality-can-hide-weak-learning"><span class="header-section-number">6.1</span> Product Quality Can Hide Weak Learning</h3>
+<p>One danger is that AI can make final products look better than the student’s actual understanding. Fan et al.&nbsp;found that the ChatGPT group improved more on essay scores but not on knowledge gain or transfer. Adewale et al.&nbsp;found stronger AI-supported assignments but weaker independent exam performance.</p>
+<p>If teachers only grade the final product, AI may make weak learning look strong. Educators need ways to see the learning process and independent understanding.</p>
+</section>
+<section id="cognitive-offloading-1" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="cognitive-offloading-1"><span class="header-section-number">6.2</span> Cognitive Offloading</h3>
+<p>Cognitive offloading becomes a problem when students move core thinking tasks to AI. Lindo and Cutad found that structured GenAI use could support self-regulated learning while also increasing cognitive offloading, and higher offloading was connected to weaker delayed retention.</p>
+<p>The question is not whether students ever use AI support. The question is what thinking work they still do themselves.</p>
+</section>
+<section id="metacognitive-laziness" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="metacognitive-laziness"><span class="header-section-number">6.3</span> Metacognitive Laziness</h3>
+<p>Fan et al.&nbsp;use the term <strong>metacognitive laziness</strong> to describe the risk that students follow AI feedback efficiently without deeply evaluating or monitoring their own thinking.</p>
+<p>Students may feel successful because the assignment improves quickly. But if they cannot explain why a revision is better, they may not have developed the skill for future independent work.</p>
+</section>
+<section id="passive-acceptance" class="level3" data-number="6.4">
+<h3 data-number="6.4" class="anchored" data-anchor-id="passive-acceptance"><span class="header-section-number">6.4</span> Passive Acceptance</h3>
+<p>Siddiqui et al.&nbsp;found that a process-oriented AI tool supported more writer agency and knowledge transformation than a standard chat-based LLM. A general chat tool can make it easy for students to accept polished generated text without transforming knowledge themselves.</p>
+<p>This matters because fluent AI writing can appear trustworthy even when reasoning is weak or evidence is missing.</p>
+</section>
+<section id="replacement-of-reasoning" class="level3" data-number="6.5">
+<h3 data-number="6.5" class="anchored" data-anchor-id="replacement-of-reasoning"><span class="header-section-number">6.5</span> Replacement of Reasoning</h3>
+<p>Naz et al.&nbsp;distinguish between <strong>augmentation</strong>, <strong>co-construction</strong>, and <strong>replacement</strong>. Augmentation uses AI to support student thinking. Replacement lets AI perform core reasoning or writing for the student.</p>
+<p>Replacement is the most serious risk for write-to-learn because a student may submit a complete assignment while losing ownership of the intellectual work behind it.</p>
+</section>
+</section>
+<section id="what-the-strongest-studies-show" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="what-the-strongest-studies-show"><span class="header-section-number">7</span> What the Strongest Studies Show</h2>
+<p>The seven strongest studies do not all ask the same question. This is useful because Brother Head’s question is broad. Together, they show different sides of the same issue: AI can improve some forms of performance, but students still need traditional learning processes to build retention, transfer, reasoning, and ownership.</p>
+</section>
+<section id="article-1-kreijkes-et-al.-llm-use-and-note-taking" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="article-1-kreijkes-et-al.-llm-use-and-note-taking"><span class="header-section-number">8</span> Article 1: Kreijkes et al.&nbsp;— LLM Use and Note-Taking</h2>
+<section id="study-focus-and-comparison" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="study-focus-and-comparison"><span class="header-section-number">8.1</span> Study Focus and Comparison</h3>
+<p>Kreijkes et al.&nbsp;examined secondary school students reading history passages in three conditions: using an LLM, taking notes, or using an LLM while also taking notes. Learning was tested three days later through literal retention, comprehension, and free recall.</p>
+<p>This article is especially strong for Brother Head’s question because it directly compares AI-supported learning with a familiar traditional learning method: note-taking.</p>
+</section>
+<section id="what-the-study-found" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="what-the-study-found"><span class="header-section-number">8.2</span> What the Study Found</h3>
+<p>Students who took notes, either alone or together with LLM use, performed better on delayed retention and comprehension than students who used only the LLM. Note-taking alone also showed the clearest benefit for free recall.</p>
+<p>At the same time, students tended to prefer the LLM and viewed it as more helpful and enjoyable. They valued how it made difficult material feel more accessible and reduced effort. This creates an important lesson for educators: students may prefer the method that feels easier even when it does not lead to stronger delayed learning.</p>
+<p>The LLM was not simply harmful. It appeared to encourage interest and exploration of ideas beyond the text. The problem was that LLM-only use did not protect the cognitive work needed for strong memory and comprehension.</p>
+</section>
+<section id="pedagogical-implications-stated-by-the-authors" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="pedagogical-implications-stated-by-the-authors"><span class="header-section-number">8.3</span> Pedagogical Implications Stated by the Authors</h3>
+<p>The article includes a clear <strong>Pedagogical implications</strong> section. The authors offer three especially useful suggestions.</p>
+<p>First, they suggest separating LLM use from note-taking. In the study, many students copied and pasted LLM output into their notes. The authors suggest that students could first read and use an LLM to clarify or explore the material, and then take notes independently without direct copying. Another option is to allow both tools at the same time but block pasting into the notes area. The purpose is to make students synthesize and internalize the information themselves.</p>
+<p>Second, the authors state that secondary school students need more comprehensive training than brief instructions. Teachers should guide students to use LLMs for clear learning goals, such as clarifying a specific misunderstanding, broadening understanding, engaging in critical thinking, and integrating information. They also point out that students need to use AI in ways that support cognitive processing rather than reduce it. In particular, they encourage interactive dialogue with AI rather than passive consumption of automatic summaries and explanations.</p>
+<p>Third, the authors suggest that teachers could learn from students’ interactions with the LLM. Student prompts may show what concepts students misunderstand or what questions they are curious about. The authors suggest that privacy-protecting automated tools could collect and analyze interaction patterns and provide useful information back to instructors. Teachers could then adjust future lessons, activities, or group discussions in response to the needs revealed in students’ AI interactions.</p>
+</section>
+<section id="what-this-means-for-educators" class="level3" data-number="8.4">
+<h3 data-number="8.4" class="anchored" data-anchor-id="what-this-means-for-educators"><span class="header-section-number">8.4</span> What This Means for Educators</h3>
+<p>For educators, this article does not say to remove AI from reading and studying. It suggests a better sequence:</p>
+<ol type="1">
+<li>Students read the source material.</li>
+<li>Students may use AI to ask clarifying or exploratory questions.</li>
+<li>Students close or separate the AI tool.</li>
+<li>Students write notes, summaries, or explanations in their own words.</li>
+<li>Teachers later assess comprehension or recall without AI assistance.</li>
+</ol>
+<p>This sequence allows AI to support access and curiosity while keeping note-taking as a learning process rather than a copy-paste activity.</p>
+</section>
+<section id="downside-and-limitation" class="level3" data-number="8.5">
+<h3 data-number="8.5" class="anchored" data-anchor-id="downside-and-limitation"><span class="header-section-number">8.5</span> Downside and Limitation</h3>
+<p>The authors note that students did not receive deep training in either learning activity, and students may have been less familiar with effective LLM use than with note-taking. The study also did not include a reading-only group. These limits matter because future research could test whether trained, structured LLM use performs differently from natural, unguided use.</p>
+</section>
+<section id="educator-takeaway" class="level3" data-number="8.6">
+<h3 data-number="8.6" class="anchored" data-anchor-id="educator-takeaway"><span class="header-section-number">8.6</span> Educator Takeaway</h3>
+<p><strong>Do not replace note-taking with AI summaries. Let AI help students clarify and explore, but still require students to reconstruct the learning in their own words.</strong></p>
+</section>
+</section>
+<section id="article-2-fan-et-al.-better-essays-not-better-transfer" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="article-2-fan-et-al.-better-essays-not-better-transfer"><span class="header-section-number">9</span> Article 2: Fan et al.&nbsp;— Better Essays, Not Better Transfer</h2>
+<section id="study-focus-and-comparison-1" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="study-focus-and-comparison-1"><span class="header-section-number">9.1</span> Study Focus and Comparison</h3>
+<p>Fan et al.&nbsp;compared four kinds of support for 117 university students completing a writing task: ChatGPT support, a human expert, a writing analytics/checklist tool, and no additional support. The study measured motivation, self-regulated learning processes, essay performance, knowledge gain, and knowledge transfer.</p>
+</section>
+<section id="what-the-study-found-1" class="level3" data-number="9.2">
+<h3 data-number="9.2" class="anchored" data-anchor-id="what-the-study-found-1"><span class="header-section-number">9.2</span> What the Study Found</h3>
+<p>The ChatGPT group showed the strongest improvement in essay scores. AI helped students improve the immediate writing product more than the other forms of support.</p>
+<p>However, the AI group did not show significantly stronger knowledge gain or knowledge transfer. In other words, students produced better essays during the task, but they did not clearly learn more or apply the knowledge better in a new context.</p>
+<p>The authors call attention to the risk of <strong>metacognitive laziness</strong>. Students may follow AI feedback efficiently without deeply monitoring, evaluating, or regulating their own learning. The study also observed that some students copied and pasted AI-generated material in ways that met the rubric but may not have represented genuine skill development.</p>
+</section>
+<section id="implications-for-practice-andor-policy-stated-by-the-authors" class="level3" data-number="9.3">
+<h3 data-number="9.3" class="anchored" data-anchor-id="implications-for-practice-andor-policy-stated-by-the-authors"><span class="header-section-number">9.3</span> Implications for Practice and/or Policy Stated by the Authors</h3>
+<p>Fan et al.&nbsp;provide direct practitioner notes on the first pages of the article.</p>
+<p>For learners, the authors state that students should focus on deepening their understanding and actively engage in metacognitive processes, including evaluation, monitoring, and orientation. Students should not blindly follow ChatGPT feedback only to finish tasks efficiently.</p>
+<p>For teachers, the authors state that educators should think carefully about which tasks are suitable for AI assistance. Teachers should also pay attention to students’ intrinsic motivation and develop scaffolding that supports active learning.</p>
+<p>For future research and policy, the authors recommend multi-task and cross-context studies so educators can better understand how students learn, regulate, collaborate, and develop with AI over time.</p>
+</section>
+<section id="what-this-means-for-educators-1" class="level3" data-number="9.4">
+<h3 data-number="9.4" class="anchored" data-anchor-id="what-this-means-for-educators-1"><span class="header-section-number">9.4</span> What This Means for Educators</h3>
+<p>This study suggests that teachers should not use AI support in every part of a writing task simply because AI can improve a rubric score. Educators need to decide what the task is supposed to teach.</p>
+<p>If the learning goal is revision, students could use AI feedback but then submit a short decision record:</p>
+<ul>
+<li>What feedback did the AI give?</li>
+<li>Which suggestion did I accept?</li>
+<li>Which suggestion did I reject?</li>
+<li>What evidence supports my choice?</li>
+<li>What did I change in my own reasoning?</li>
+</ul>
+<p>If the learning goal is independent argument construction or transfer, students may need to write important parts without AI or complete a follow-up task without AI.</p>
+</section>
+<section id="downside-and-limitation-1" class="level3" data-number="9.5">
+<h3 data-number="9.5" class="anchored" data-anchor-id="downside-and-limitation-1"><span class="header-section-number">9.5</span> Downside and Limitation</h3>
+<p>The study focused on one writing task with a relatively small university sample. It does not show what would happen across a full course or with long-term repeated AI use. It also shows that short-term improvement can be mistaken for deeper learning if teachers only look at essay scores.</p>
+</section>
+<section id="educator-takeaway-1" class="level3" data-number="9.6">
+<h3 data-number="9.6" class="anchored" data-anchor-id="educator-takeaway-1"><span class="header-section-number">9.6</span> Educator Takeaway</h3>
+<p><strong>AI feedback can improve a writing product, but teachers must design tasks that still require students to evaluate feedback and transfer learning independently.</strong></p>
+</section>
+</section>
+<section id="article-3-adewale-et-al.-assignment-success-and-independent-mastery" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="article-3-adewale-et-al.-assignment-success-and-independent-mastery"><span class="header-section-number">10</span> Article 3: Adewale et al.&nbsp;— Assignment Success and Independent Mastery</h2>
+<section id="study-focus-and-comparison-2" class="level3" data-number="10.1">
+<h3 data-number="10.1" class="anchored" data-anchor-id="study-focus-and-comparison-2"><span class="header-section-number">10.1</span> Study Focus and Comparison</h3>
+<p>Adewale et al.&nbsp;examined generative AI as a learning support in comparison with traditional study resources. Students with ChatGPT access could use it for homework, conceptual clarification, and assignment drafting. The comparison group used traditional materials and supports without AI during coursework. The study examined assignment scores, closed-book exam scores, student perceptions, and reported AI use.</p>
+</section>
+<section id="what-the-study-found-2" class="level3" data-number="10.2">
+<h3 data-number="10.2" class="anchored" data-anchor-id="what-the-study-found-2"><span class="header-section-number">10.2</span> What the Study Found</h3>
+<p>Students with AI access performed better on AI-supported assignments, reporting benefits such as faster work, personalized explanation, and easier access to support. However, the AI group scored lower on a proctored examination. The article also reports that many students recognized their dependence on AI and expressed concern that their depth of learning might be weakened.</p>
+<p>This pattern is central to Brother Head’s question. AI can help students produce stronger assignments, but independent assessment may reveal that the student has not internalized the material to the same degree.</p>
+</section>
+<section id="pedagogical-implications-stated-by-the-authors-1" class="level3" data-number="10.3">
+<h3 data-number="10.3" class="anchored" data-anchor-id="pedagogical-implications-stated-by-the-authors-1"><span class="header-section-number">10.3</span> Pedagogical Implications Stated by the Authors</h3>
+<p>Adewale et al.&nbsp;include an explicit section titled <strong>Pedagogical Implications: Toward a Balanced Integration of AI</strong>.</p>
+<p>First, the authors argue that assessment should focus more on the learning process and on genuine understanding, not only on final output. Because AI can complete take-home writing tasks, they suggest using in-class essays, oral examinations or vivas, presentations, projects with live question-and-answer, personal reflection, and tasks using students’ own data. These formats make it harder for a student to present AI-generated work without demonstrating understanding.</p>
+<p>Second, the authors state that educators can permit AI while changing what is assessed. For example, an assignment could ask students to use ChatGPT to produce an initial response, then criticize it and revise it themselves. The grade would focus on the student’s critical thinking and revision, not simply on the generated first draft.</p>
+<p>Third, the authors argue for AI literacy training for both students and faculty. Students need to learn how to check accuracy, use AI ethically, and understand when AI support becomes overreliance. Faculty need support in designing learning activities and assessments that use AI constructively.</p>
+<p>Fourth, the authors call for ethical guidelines and institutional policy support, including guidance on academic integrity, verification of AI output, fairness of access, and privacy concerns when students upload their work to third-party systems.</p>
+</section>
+<section id="what-this-means-for-educators-2" class="level3" data-number="10.4">
+<h3 data-number="10.4" class="anchored" data-anchor-id="what-this-means-for-educators-2"><span class="header-section-number">10.4</span> What This Means for Educators</h3>
+<p>Adewale et al.&nbsp;offer one of the clearest practical lessons in the group: if AI is allowed during take-home assignments, teachers should not assume that the finished assignment proves independent mastery.</p>
+<p>For educators, an AI-permitted assignment could include two connected products:</p>
+<ol type="1">
+<li>an AI-supported product, such as a draft, outline, or analysis; and</li>
+<li>an independent demonstration, such as a short in-class explanation, oral defense, reflection, or application task.</li>
+</ol>
+<p>This does not punish students for using AI. It makes sure the course still measures their learning.</p>
+</section>
+<section id="downside-and-limitation-2" class="level3" data-number="10.5">
+<h3 data-number="10.5" class="anchored" data-anchor-id="downside-and-limitation-2"><span class="header-section-number">10.5</span> Downside and Limitation</h3>
+<p>The findings raise concerns about accuracy, plagiarism, fairness, privacy, and reduced depth of learning. Students may also become overconfident because the AI-assisted assignment looks strong. Educators should be careful not to interpret increased productivity as proof of internalized understanding.</p>
+</section>
+<section id="educator-takeaway-2" class="level3" data-number="10.6">
+<h3 data-number="10.6" class="anchored" data-anchor-id="educator-takeaway-2"><span class="header-section-number">10.6</span> Educator Takeaway</h3>
+<p><strong>When AI can produce the assignment output, assess the student’s critique, revision, explanation, and independent understanding.</strong></p>
+</section>
+</section>
+<section id="article-4-naz-et-al.-cognitive-ownership-and-reasoning-integrity" class="level2" data-number="11">
+<h2 data-number="11" class="anchored" data-anchor-id="article-4-naz-et-al.-cognitive-ownership-and-reasoning-integrity"><span class="header-section-number">11</span> Article 4: Naz et al.&nbsp;— Cognitive Ownership and Reasoning Integrity</h2>
+<section id="study-focus-and-comparison-3" class="level3" data-number="11.1">
+<h3 data-number="11.1" class="anchored" data-anchor-id="study-focus-and-comparison-3"><span class="header-section-number">11.1</span> Study Focus and Comparison</h3>
+<p>Naz et al.&nbsp;examined higher education students’ AI use in academic writing through three modes:</p>
+<ul>
+<li><strong>Augmentation:</strong> AI supports brainstorming, clarification, or reflection while the student remains the main thinker.</li>
+<li><strong>Co-construction:</strong> Student and AI develop ideas together through dialogue.</li>
+<li><strong>Replacement:</strong> AI produces core reasoning, arguments, or paragraphs for the student.</li>
+</ul>
+<p>The study measured reasoning skills and perceived cognitive ownership, and it used interviews to explore students’ experiences.</p>
+</section>
+<section id="what-the-study-found-3" class="level3" data-number="11.2">
+<h3 data-number="11.2" class="anchored" data-anchor-id="what-the-study-found-3"><span class="header-section-number">11.2</span> What the Study Found</h3>
+<p>Students in the augmentation mode showed the strongest reasoning and cognitive ownership. Co-construction fell in the middle. Replacement use was associated with the weakest reasoning and ownership.</p>
+<p>The article argues that academic integrity in the AI era cannot be limited to checking whether wording is original. A student may avoid traditional plagiarism and still lose ownership if AI performs the reasoning the writing task was supposed to develop.</p>
+</section>
+<section id="pedagogical-implications-stated-by-the-authors-2" class="level3" data-number="11.3">
+<h3 data-number="11.3" class="anchored" data-anchor-id="pedagogical-implications-stated-by-the-authors-2"><span class="header-section-number">11.3</span> Pedagogical Implications Stated by the Authors</h3>
+<p>The authors identify three direct implications.</p>
+<p>First, institutions need clearer, reasoning-focused AI guidelines. Generic warnings about plagiarism are not enough. Students need clear demonstrations of the difference between <strong>thinking with AI</strong> and <strong>thinking via AI</strong>.</p>
+<p>Second, pedagogy should foreground cognitive ownership. Learning activities should require students to articulate their own reasoning steps, justify decisions, and reflect on their thinking process. These requirements discourage replacement-based AI use.</p>
+<p>Third, AI literacy training should include ethical reasoning. Students need structured opportunities to critique AI output, identify false or misleading information, and evaluate the reliability of AI-generated claims.</p>
+<p>The authors also propose the Hybrid Human-AI Reasoning Integrity Model (HHARIM), which treats human reasoning as the foundation of ethical AI-supported academic practice.</p>
+</section>
+<section id="what-this-means-for-educators-3" class="level3" data-number="11.4">
+<h3 data-number="11.4" class="anchored" data-anchor-id="what-this-means-for-educators-3"><span class="header-section-number">11.4</span> What This Means for Educators</h3>
+<p>For writing teachers, AI policy can be more useful when it describes acceptable cognitive roles instead of only listing allowed tools. An assignment policy might say:</p>
+<ul>
+<li>AI may help you brainstorm questions, identify unclear wording, or suggest counterarguments.</li>
+<li>AI may not create the central claim, choose the evidence, or write the reasoning you submit as your own.</li>
+<li>You must be able to explain and defend every central idea in your submission.</li>
+</ul>
+<p>This kind of policy helps students understand what ownership looks like in practice.</p>
+</section>
+<section id="downside-and-limitation-3" class="level3" data-number="11.5">
+<h3 data-number="11.5" class="anchored" data-anchor-id="downside-and-limitation-3"><span class="header-section-number">11.5</span> Downside and Limitation</h3>
+<p>The study relies partly on self-reported perceptions of ownership and captures students at one point in time. It cannot fully show how students’ use of AI changes over multiple semesters. Even so, its framework is valuable because it addresses what writing-to-learn is supposed to protect: student reasoning.</p>
+</section>
+<section id="educator-takeaway-3" class="level3" data-number="11.6">
+<h3 data-number="11.6" class="anchored" data-anchor-id="educator-takeaway-3"><span class="header-section-number">11.6</span> Educator Takeaway</h3>
+<p><strong>Academic integrity in AI-supported writing should protect human reasoning, not only original wording.</strong></p>
+</section>
+</section>
+<section id="article-5-siddiqui-et-al.-designing-ai-to-support-the-writing-process" class="level2" data-number="12">
+<h2 data-number="12" class="anchored" data-anchor-id="article-5-siddiqui-et-al.-designing-ai-to-support-the-writing-process"><span class="header-section-number">12</span> Article 5: Siddiqui et al.&nbsp;— Designing AI to Support the Writing Process</h2>
+<section id="study-focus-and-comparison-4" class="level3" data-number="12.1">
+<h3 data-number="12.1" class="anchored" data-anchor-id="study-focus-and-comparison-4"><span class="header-section-number">12.1</span> Study Focus and Comparison</h3>
+<p>Siddiqui et al.&nbsp;conducted a randomized study with 90 undergraduate students in three writing conditions: a process-oriented AI writing tool called Script&amp;Shift, a chat-based LLM writing assistant, and a standard no-AI writing interface.</p>
+<p>The article focuses on writer agency and knowledge transformation. This is important because write-to-learn depends on students using writing to shape ideas, not only to generate finished text.</p>
+</section>
+<section id="what-the-study-found-4" class="level3" data-number="12.2">
+<h3 data-number="12.2" class="anchored" data-anchor-id="what-the-study-found-4"><span class="header-section-number">12.2</span> What the Study Found</h3>
+<p>Among the AI-supported conditions, students using Script&amp;Shift reported greater agency and showed more evidence of higher-order knowledge transformation than students using the chat-based LLM. Script&amp;Shift users reported stronger control over their writing, greater satisfaction with their work, and greater comfort publishing the essay in their own names.</p>
+<p>The study did not find clear significant differences in overall essay quality across all three groups. This is an important result: the benefit of process-oriented AI was not simply that it produced a better final essay. Its value was that it better protected the student’s sense of control and deeper engagement with the content.</p>
+</section>
+<section id="pedagogical-design-implication-supported-by-the-authors" class="level3" data-number="12.3">
+<h3 data-number="12.3" class="anchored" data-anchor-id="pedagogical-design-implication-supported-by-the-authors"><span class="header-section-number">12.3</span> Pedagogical Design Implication Supported by the Authors</h3>
+<p>Siddiqui et al.&nbsp;do not present their conclusion as a simple list of classroom rules. Their central design implication is clear: AI writing tools should target specific parts of the writing process instead of acting mainly as text generators.</p>
+<p>The authors argue that thoughtfully designed AI support can help students maintain ownership while engaging more deeply with content. Their results support tools and assignments that help students analyze, evaluate, organize, and revise ideas rather than passively accept complete AI-generated prose.</p>
+</section>
+<section id="what-this-means-for-educators-4" class="level3" data-number="12.4">
+<h3 data-number="12.4" class="anchored" data-anchor-id="what-this-means-for-educators-4"><span class="header-section-number">12.4</span> What This Means for Educators</h3>
+<p>Educators may not have access to a special tool like Script&amp;Shift, but they can design assignments according to the same principle.</p>
+<p>Instead of asking students to “use AI to help write the essay,” a teacher could limit AI to specific process moments:</p>
+<ul>
+<li>generate questions about a source;</li>
+<li>identify places where the writer’s reasoning is unclear;</li>
+<li>propose a counterargument for the student to evaluate;</li>
+<li>give feedback on organization after the student has drafted;</li>
+<li>ask the student to explain why they accepted or rejected feedback.</li>
+</ul>
+<p>This preserves writing as meaning-making. AI supports a step in the process, but it does not become the writer.</p>
+</section>
+<section id="downside-and-limitation-4" class="level3" data-number="12.5">
+<h3 data-number="12.5" class="anchored" data-anchor-id="downside-and-limitation-4"><span class="header-section-number">12.5</span> Downside and Limitation</h3>
+<p>The study involved one source-based writing task and a short experimental setting. It cannot show whether the same benefits would continue over a semester. It also shows that tool design matters: a general chat interface can make passive adoption of text too easy.</p>
+</section>
+<section id="educator-takeaway-4" class="level3" data-number="12.6">
+<h3 data-number="12.6" class="anchored" data-anchor-id="educator-takeaway-4"><span class="header-section-number">12.6</span> Educator Takeaway</h3>
+<p><strong>Use AI to support writing subprocesses such as questioning, feedback, and revision; do not make text generation the center of the writing activity.</strong></p>
+</section>
+</section>
+<section id="article-6-lindo-and-cutad-self-regulated-learning-and-cognitive-offloading" class="level2" data-number="13">
+<h2 data-number="13" class="anchored" data-anchor-id="article-6-lindo-and-cutad-self-regulated-learning-and-cognitive-offloading"><span class="header-section-number">13</span> Article 6: Lindo and Cutad — Self-Regulated Learning and Cognitive Offloading</h2>
+<section id="study-focus-and-comparison-5" class="level3" data-number="13.1">
+<h3 data-number="13.1" class="anchored" data-anchor-id="study-focus-and-comparison-5"><span class="header-section-number">13.1</span> Study Focus and Comparison</h3>
+<p>Lindo and Cutad studied senior high school students in a structured GenAI condition and a non-AI comparison condition. In the GenAI condition, students used a required <strong>plan, monitor, and evaluate</strong> prompt scaffold. Students also submitted process logs that recorded their goal, their question to AI, how they verified the output against class materials, and at least one correction or revision made after verification.</p>
+</section>
+<section id="what-the-study-found-5" class="level3" data-number="13.2">
+<h3 data-number="13.2" class="anchored" data-anchor-id="what-the-study-found-5"><span class="header-section-number">13.2</span> What the Study Found</h3>
+<p>The structured GenAI group showed higher posttest self-regulated learning. This suggests that AI can support learning when it is placed inside a routine of planning, monitoring, and evaluating.</p>
+<p>However, the GenAI group also showed higher cognitive offloading. Higher offloading was negatively associated with delayed retention. Importantly, the direct effect of being in the GenAI condition on delayed retention was not statistically reliable after adjustment. The strongest caution is therefore not that every AI user remembered less, but that greater dependence on offloading was connected to weaker delayed retention.</p>
+</section>
+<section id="pedagogical-and-policy-implications-stated-by-the-authors" class="level3" data-number="13.3">
+<h3 data-number="13.3" class="anchored" data-anchor-id="pedagogical-and-policy-implications-stated-by-the-authors"><span class="header-section-number">13.3</span> Pedagogical and Policy Implications Stated by the Authors</h3>
+<p>The article gives a clear practical model. Students should receive an orientation that defines acceptable AI use as explanatory scaffolding rather than answer substitution. AI tasks should require a standard prompt cycle: plan, monitor, and evaluate. Students should submit short process logs that show goals, AI questions, verification against class materials, and corrections or revisions.</p>
+<p>The authors also make an explicit policy point: for senior high schools, the answer is not a categorical ban on AI. Instead, schools should use careful instructional design that makes reasoning and verification compulsory and assessable, so AI functions as a scaffold rather than a substitute.</p>
+<p>One especially useful detail in the study design is that teachers graded completion of the process log, not the content of the AI output. This reduces the incentive for students to perform or exaggerate “good AI use” simply to gain points.</p>
+</section>
+<section id="what-this-means-for-educators-5" class="level3" data-number="13.4">
+<h3 data-number="13.4" class="anchored" data-anchor-id="what-this-means-for-educators-5"><span class="header-section-number">13.4</span> What This Means for Educators</h3>
+<p>This article offers a concrete AI process log that educators could adapt:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Process Step</th>
+<th>Student Records</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plan</td>
+<td>What is my learning goal for this task?</td>
+</tr>
+<tr class="even">
+<td>Ask</td>
+<td>What specific question did I ask AI?</td>
+</tr>
+<tr class="odd">
+<td>Verify</td>
+<td>What class material or source did I use to check the response?</td>
+</tr>
+<tr class="even">
+<td>Revise</td>
+<td>What did I correct, reject, or change after checking?</td>
+</tr>
+<tr class="odd">
+<td>Reflect</td>
+<td>What can I now explain without AI?</td>
+</tr>
+</tbody>
+</table>
+<p>This keeps AI use visible and directs students back to class materials and their own judgment.</p>
+</section>
+<section id="downside-and-limitation-5" class="level3" data-number="13.5">
+<h3 data-number="13.5" class="anchored" data-anchor-id="downside-and-limitation-5"><span class="header-section-number">13.5</span> Downside and Limitation</h3>
+<p>The study took place with senior high school students in one city and used self-report measures for parts of the analysis. It also cannot tell us what repeated AI use would do over several years. Most importantly, even structured AI use may still invite offloading if students are not required to perform reasoning and retrieval themselves.</p>
+</section>
+<section id="educator-takeaway-5" class="level3" data-number="13.6">
+<h3 data-number="13.6" class="anchored" data-anchor-id="educator-takeaway-5"><span class="header-section-number">13.6</span> Educator Takeaway</h3>
+<p><strong>Do not only permit AI; structure its use. Require planning, verification, revision, and independent explanation.</strong></p>
+</section>
+</section>
+<section id="article-7-cordova-et-al.-not-all-chatbots-teach" class="level2" data-number="14">
+<h2 data-number="14" class="anchored" data-anchor-id="article-7-cordova-et-al.-not-all-chatbots-teach"><span class="header-section-number">14</span> Article 7: Cordova et al.&nbsp;— Not All Chatbots Teach</h2>
+<section id="study-focus-and-comparison-6" class="level3" data-number="14.1">
+<h3 data-number="14.1" class="anchored" data-anchor-id="study-focus-and-comparison-6"><span class="header-section-number">14.1</span> Study Focus and Comparison</h3>
+<p>Cordova et al.&nbsp;studied a customized educational AI tool in technical education and compared it with a more general ChatGPT-style experience. The article is important because both conditions involved AI; the question was whether pedagogical design changed learning outcomes.</p>
+</section>
+<section id="what-the-study-found-6" class="level3" data-number="14.2">
+<h3 data-number="14.2" class="anchored" data-anchor-id="what-the-study-found-6"><span class="header-section-number">14.2</span> What the Study Found</h3>
+<p>Available reporting on the study states that students using the customized educational tool performed around 25% better on the assigned work. Review of chat transcripts suggested that plain ChatGPT sometimes led students in unhelpful directions or caused confusion, while the specialized tool was more aligned with the learning task.</p>
+<p>This supports the broader pattern across the seven studies: access to AI is not enough. The way AI is structured for learning matters.</p>
+</section>
+<section id="pedagogical-implication-supported-by-the-available-source" class="level3" data-number="14.3">
+<h3 data-number="14.3" class="anchored" data-anchor-id="pedagogical-implication-supported-by-the-available-source"><span class="header-section-number">14.3</span> Pedagogical Implication Supported by the Available Source</h3>
+<p>The official report on the study explains that the tool was designed so instructors could adapt it for different subjects or educational levels. It can support instructor-created question activities, and it is meant to complement instructors rather than replace them.</p>
+<p>Because the full article text has not yet been added to this project folder, I am keeping this implication limited to what has been directly reported in the available source. Once the full paper is available, I should verify whether it gives additional recommendations for assignment design, feedback, or reflective prompts.</p>
+</section>
+<section id="what-this-means-for-educators-6" class="level3" data-number="14.4">
+<h3 data-number="14.4" class="anchored" data-anchor-id="what-this-means-for-educators-6"><span class="header-section-number">14.4</span> What This Means for Educators</h3>
+<p>Educators should avoid assuming that an open chatbot will naturally guide students toward course goals. A general chatbot may be useful, but it may also provide too much help, irrelevant directions, or confusing information.</p>
+<p>A better approach is to design AI-supported activities around the actual learning objective. For example, instructors can provide:</p>
+<ul>
+<li>a specific role for AI;</li>
+<li>carefully chosen questions or prompts;</li>
+<li>checkpoints where students must explain their choices;</li>
+<li>tasks that require justification instead of only completion;</li>
+<li>instructor review of patterns of misunderstanding.</li>
+</ul>
+</section>
+<section id="downside-and-limitation-6" class="level3" data-number="14.5">
+<h3 data-number="14.5" class="anchored" data-anchor-id="downside-and-limitation-6"><span class="header-section-number">14.5</span> Downside and Limitation</h3>
+<p>The full paper was not available in the uploaded source set during this revision, so this section is based on the existing article summary and official reporting about the published study. Its claims should be checked again after adding the full article PDF.</p>
+</section>
+<section id="educator-takeaway-6" class="level3" data-number="14.6">
+<h3 data-number="14.6" class="anchored" data-anchor-id="educator-takeaway-6"><span class="header-section-number">14.6</span> Educator Takeaway</h3>
+<p><strong>AI tools should be designed around the learning task and should support the instructor’s goals rather than function as an unrestricted answer source.</strong></p>
+</section>
+</section>
+<section id="connecting-the-seven-studies" class="level2" data-number="15">
+<h2 data-number="15" class="anchored" data-anchor-id="connecting-the-seven-studies"><span class="header-section-number">15</span> Connecting the Seven Studies</h2>
+<p>When these seven studies are read together, they form a clear pattern. The question is not “Does AI work?” The better question is: <strong>What kind of AI use supports learning, and what kind of AI use replaces learning?</strong></p>
+<section id="pattern-1-ai-often-improves-immediate-performance" class="level3" data-number="15.1">
+<h3 data-number="15.1" class="anchored" data-anchor-id="pattern-1-ai-often-improves-immediate-performance"><span class="header-section-number">15.1</span> Pattern 1: AI Often Improves Immediate Performance</h3>
+<p>Fan et al.&nbsp;and Adewale et al.&nbsp;show that AI can improve immediate task performance. Students can write stronger essays, complete assignments more efficiently, and receive quick support. Siddiqui et al.&nbsp;and Cordova et al.&nbsp;also show that AI can support productive performance when it is designed around a learning process.</p>
+<p>For educators, this means AI should not simply be dismissed. It has real value. It can help students access difficult material, overcome confusion, receive feedback, and strengthen parts of their work.</p>
+</section>
+<section id="pattern-2-immediate-performance-is-not-the-same-as-learning" class="level3" data-number="15.2">
+<h3 data-number="15.2" class="anchored" data-anchor-id="pattern-2-immediate-performance-is-not-the-same-as-learning"><span class="header-section-number">15.2</span> Pattern 2: Immediate Performance Is Not the Same as Learning</h3>
+<p>The same studies also show that better immediate performance does not always mean deeper learning. Fan et al.&nbsp;found stronger essay improvement but not stronger knowledge gain or transfer. Adewale et al.&nbsp;found stronger assignments but weaker independent exam performance. Kreijkes et al.&nbsp;found that students preferred LLM use, but note-taking supported stronger delayed retention and comprehension.</p>
+<p>This pattern matters because instructors may be tempted to judge learning by final products. AI makes this risky. The final product may be better, while the student’s internal understanding is not stronger.</p>
+</section>
+<section id="pattern-3-student-engagement-decides-whether-ai-supports-learning" class="level3" data-number="15.3">
+<h3 data-number="15.3" class="anchored" data-anchor-id="pattern-3-student-engagement-decides-whether-ai-supports-learning"><span class="header-section-number">15.3</span> Pattern 3: Student Engagement Decides Whether AI Supports Learning</h3>
+<p>Across these studies, active engagement is central. Kreijkes et al.&nbsp;suggest that students need to ask, clarify, and then reconstruct ideas through their own notes. Fan et al.&nbsp;show that students need to monitor and evaluate AI feedback. Naz et al.&nbsp;show that students need to remain in augmentation rather than replacement. Siddiqui et al.&nbsp;show that students need process-oriented support. Lindo and Cutad show that students need planning, verification, revision, and reflection.</p>
+<p>This pattern suggests that the real teaching challenge is not only AI policy. It is AI pedagogy. Students need to be taught how to use AI as learners.</p>
+</section>
+<section id="pattern-4-structured-ai-is-better-than-unguided-ai" class="level3" data-number="15.4">
+<h3 data-number="15.4" class="anchored" data-anchor-id="pattern-4-structured-ai-is-better-than-unguided-ai"><span class="header-section-number">15.4</span> Pattern 4: Structured AI Is Better Than Unguided AI</h3>
+<p>The studies most supportive of AI do not support unrestricted AI use. They support structured AI use.</p>
+<ul>
+<li>Kreijkes et al.&nbsp;recommend separating AI clarification from independent note-taking and giving students fuller training in productive LLM dialogue.</li>
+<li>Fan et al.&nbsp;recommend choosing tasks carefully and scaffolding students’ monitoring and evaluation of AI feedback.</li>
+<li>Adewale et al.&nbsp;recommend redesigning assessment so students must critique, revise, explain, and demonstrate understanding.</li>
+<li>Naz et al.&nbsp;recommend reasoning-focused AI guidelines and tasks that protect cognitive ownership.</li>
+<li>Siddiqui et al.&nbsp;support process-oriented AI design rather than text-generation-centered use.</li>
+<li>Lindo and Cutad recommend plan-monitor-evaluate prompts, verification, revision, and process logs.</li>
+<li>Cordova et al.&nbsp;suggest that AI tools aligned with learning goals are more educationally useful than open, unguided chatbot use.</li>
+</ul>
+<p>For educators, this means AI use must be designed, taught, and assessed. Students should not be left to discover effective learning habits with AI on their own.</p>
+</section>
+</section>
+<section id="best-practices-for-ai-supported-learning" class="level2" data-number="16">
+<h2 data-number="16" class="anchored" data-anchor-id="best-practices-for-ai-supported-learning"><span class="header-section-number">16</span> Best Practices for AI-Supported Learning</h2>
+<p>The following practices combine direct recommendations from the selected articles with practical applications for educators.</p>
+<section id="use-ai-as-a-scaffold-not-a-substitute" class="level3" data-number="16.1">
+<h3 data-number="16.1" class="anchored" data-anchor-id="use-ai-as-a-scaffold-not-a-substitute"><span class="header-section-number">16.1</span> Use AI as a Scaffold, Not a Substitute</h3>
+<p>AI is most appropriate when it helps students clarify, question, revise, and check their understanding. It is less appropriate when it completes the central reasoning that the assignment is intended to develop.</p>
+<p>For example, AI may help a student identify where an argument is unclear. The student should still decide what the claim is, choose the evidence, explain the connection, and write the final reasoning.</p>
+</section>
+<section id="separate-ai-use-from-note-taking-when-needed" class="level3" data-number="16.2">
+<h3 data-number="16.2" class="anchored" data-anchor-id="separate-ai-use-from-note-taking-when-needed"><span class="header-section-number">16.2</span> Separate AI Use from Note-Taking When Needed</h3>
+<p>Based on Kreijkes et al., students should not simply copy AI explanations into their notes. A stronger design is:</p>
+<ol type="1">
+<li>students read the assigned source;</li>
+<li>students use AI for specific clarification questions;</li>
+<li>students close or set aside the AI response;</li>
+<li>students write their own notes or summary from understanding;</li>
+<li>students later complete a retrieval or comprehension task without AI.</li>
+</ol>
+<p>This keeps AI useful while protecting the generative work of note-taking.</p>
+</section>
+<section id="teach-students-how-to-engage-in-dialogue-with-ai" class="level3" data-number="16.3">
+<h3 data-number="16.3" class="anchored" data-anchor-id="teach-students-how-to-engage-in-dialogue-with-ai"><span class="header-section-number">16.3</span> Teach Students How to Engage in Dialogue with AI</h3>
+<p>Brief permission or warning statements are not enough. Kreijkes et al.&nbsp;point out that secondary school students need comprehensive training. Fan et al.&nbsp;also show that learners need to actively monitor and evaluate AI assistance.</p>
+<p>Teachers can model prompts such as:</p>
+<ul>
+<li>Explain this idea in simpler language, but do not write my answer.</li>
+<li>Ask me questions that will help me test whether I understand this concept.</li>
+<li>Here is my explanation. What part is unclear or unsupported?</li>
+<li>Give me a counterargument that I must evaluate.</li>
+<li>Help me identify what I need to check in the original text.</li>
+</ul>
+<p>The purpose is to teach students to engage in active dialogue, not consume finished answers.</p>
+</section>
+<section id="require-human-reasoning-steps" class="level3" data-number="16.4">
+<h3 data-number="16.4" class="anchored" data-anchor-id="require-human-reasoning-steps"><span class="header-section-number">16.4</span> Require Human Reasoning Steps</h3>
+<p>Based on Naz et al., teachers should make the difference between <strong>thinking with AI</strong> and <strong>thinking via AI</strong> clear.</p>
+<p>An AI-supported writing assignment can require students to show:</p>
+<ul>
+<li>their original claim or outline before AI support;</li>
+<li>which AI feedback they accepted;</li>
+<li>which AI feedback they rejected;</li>
+<li>why they made these decisions;</li>
+<li>how the final reasoning reflects their own understanding.</li>
+</ul>
+<p>This protects cognitive ownership and makes the student’s reasoning visible.</p>
+</section>
+<section id="redesign-assessment-when-ai-is-available" class="level3" data-number="16.5">
+<h3 data-number="16.5" class="anchored" data-anchor-id="redesign-assessment-when-ai-is-available"><span class="header-section-number">16.5</span> Redesign Assessment When AI Is Available</h3>
+<p>Adewale et al.&nbsp;argue that educators need assessment forms that reveal genuine understanding, not only polished output. When AI is permitted in take-home work, instructors can include:</p>
+<ul>
+<li>in-class writing;</li>
+<li>oral explanation or viva;</li>
+<li>presentations with live questions;</li>
+<li>personalized reflection;</li>
+<li>process-based grading;</li>
+<li>assignments based on students’ own data or experiences;</li>
+<li>an AI-generated draft that students must critique and revise;</li>
+<li>a follow-up application task completed independently.</li>
+</ul>
+<p>The point is not to punish AI use. The point is to assess what the student actually learned.</p>
+</section>
+<section id="use-process-oriented-ai-support" class="level3" data-number="16.6">
+<h3 data-number="16.6" class="anchored" data-anchor-id="use-process-oriented-ai-support"><span class="header-section-number">16.6</span> Use Process-Oriented AI Support</h3>
+<p>Based on Siddiqui et al., AI should be aimed at parts of the writing process rather than used mainly as a text generator.</p>
+<p>For example, AI can support:</p>
+<ul>
+<li>question generation before drafting;</li>
+<li>brainstorming after students identify their own topic;</li>
+<li>feedback on clarity after a student writes a first draft;</li>
+<li>counterarguments that the student must respond to;</li>
+<li>revision choices that the student must justify.</li>
+</ul>
+<p>This lets students remain writers and thinkers while still receiving support.</p>
+</section>
+<section id="require-verification-and-reflection" class="level3" data-number="16.7">
+<h3 data-number="16.7" class="anchored" data-anchor-id="require-verification-and-reflection"><span class="header-section-number">16.7</span> Require Verification and Reflection</h3>
+<p>Based on Lindo and Cutad, AI-supported activities should include a simple process record:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Student Response</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Plan</td>
+<td>What am I trying to learn or do?</td>
+</tr>
+<tr class="even">
+<td>Ask</td>
+<td>What did I ask AI, and why?</td>
+</tr>
+<tr class="odd">
+<td>Verify</td>
+<td>What course source or evidence did I use to check the answer?</td>
+</tr>
+<tr class="even">
+<td>Revise</td>
+<td>What did I change, correct, or reject?</td>
+</tr>
+<tr class="odd">
+<td>Reflect</td>
+<td>What can I now explain or do without AI?</td>
+</tr>
+</tbody>
+</table>
+<p>This kind of process log makes AI use more transparent and keeps the focus on student reasoning.</p>
+</section>
+<section id="use-student-ai-interaction-data-carefully-and-ethically" class="level3" data-number="16.8">
+<h3 data-number="16.8" class="anchored" data-anchor-id="use-student-ai-interaction-data-carefully-and-ethically"><span class="header-section-number">16.8</span> Use Student-AI Interaction Data Carefully and Ethically</h3>
+<p>Kreijkes et al.&nbsp;also offer an important future direction for educators: students’ questions to AI may show common misunderstandings, interests, and points of confusion. In privacy-protecting systems, instructors could use these patterns to adjust lessons, plan group discussions, or provide targeted support.</p>
+<p>This practice must protect student privacy. The goal should not be surveillance. The goal should be to help educators see what students need and respond through better teaching.</p>
+</section>
+<section id="teach-ai-literacy-as-learning-behavior" class="level3" data-number="16.9">
+<h3 data-number="16.9" class="anchored" data-anchor-id="teach-ai-literacy-as-learning-behavior"><span class="header-section-number">16.9</span> Teach AI Literacy as Learning Behavior</h3>
+<p>AI literacy should not only mean learning how to write prompts or avoid cheating. It should include:</p>
+<ul>
+<li>checking AI accuracy;</li>
+<li>comparing AI output with original sources;</li>
+<li>recognizing when AI is doing too much of the reasoning;</li>
+<li>knowing when independent writing is necessary;</li>
+<li>protecting privacy;</li>
+<li>using AI fairly and ethically;</li>
+<li>understanding that a better product is not always deeper learning.</li>
+</ul>
+<p>This kind of AI literacy prepares students to use AI responsibly without giving up ownership of their learning.</p>
+</section>
+</section>
+<section id="a-practical-answer-to-brother-heads-question" class="level2" data-number="17">
+<h2 data-number="17" class="anchored" data-anchor-id="a-practical-answer-to-brother-heads-question"><span class="header-section-number">17</span> A Practical Answer to Brother Head’s Question</h2>
+<p>Brother Head asks when students should learn by writing their own thoughts and when they should use AI to support their learning.</p>
+<p>Students should learn through their own writing when the goal is:</p>
+<ul>
+<li>building durable memory;</li>
+<li>developing an original interpretation or argument;</li>
+<li>learning to organize evidence;</li>
+<li>practicing reasoning;</li>
+<li>transferring learning to a new context;</li>
+<li>reflecting on personal understanding;</li>
+<li>demonstrating independent mastery.</li>
+</ul>
+<p>Students can use AI when the goal is:</p>
+<ul>
+<li>clarifying a difficult concept;</li>
+<li>understanding instructions;</li>
+<li>identifying gaps in an already-written explanation;</li>
+<li>receiving feedback on a first draft;</li>
+<li>generating a counterargument to evaluate;</li>
+<li>being quizzed on learned material;</li>
+<li>supporting revision after the student has already done core thinking.</li>
+</ul>
+<p>The key distinction is not whether AI appears in the activity. The key distinction is whether students still perform the thinking that the learning goal requires.</p>
+<blockquote class="blockquote">
+<p><strong>Students should use AI when it strengthens their thinking. They should not use AI when it allows them to avoid the thinking that the task is designed to develop.</strong></p>
+</blockquote>
+</section>
+<section id="conclusion" class="level2" data-number="18">
+<h2 data-number="18" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">18</span> Conclusion</h2>
+<p>The strongest studies do not support a simple choice between traditional writing and AI. They support a carefully designed combination.</p>
+<p>Traditional write-to-learn methods protect the cognitive work students need for memory, transfer, reasoning, self-regulation, and ownership. AI can add value when it helps students access difficult material, receive feedback, ask better questions, and revise with purpose.</p>
+<p>However, AI integration is not automatically educational. It must be structured. Students need training, visible reasoning steps, opportunities to verify and revise, and assessments that reveal independent understanding. Teachers need clear policies and practical activity designs that connect AI use to genuine learning rather than only faster production.</p>
+<p>For educators, the goal is not to stop students from using powerful tools. The goal is to make sure that while using those tools, students are still learning to think.</p>
+</section>
+<section id="references" class="level2" data-number="19">
+<h2 data-number="19" class="anchored" data-anchor-id="references"><span class="header-section-number">19</span> References</h2>
+<p>Adewale, O. A., Rane, J., Ogbonna, M. O., &amp; Rane, N. L. (2026). <em>Pedagogy with generative artificial intelligence: Opportunities and challenges in education</em>. International Journal of Applied Resilience and Sustainability, 2(2), 339–366.</p>
+<p>Cordova, L. P., Mendoza, T., Holmes, S., Megginson, K., Webster, B., &amp; Gregory, D. (2025). <em>Not all chatbots teach: Evidence for pedagogical design in AI-assisted technical education</em>. SIGCITE 2025, 64–69.</p>
+<p>Fan, Y., Tang, L., Le, H., Shen, K., Tan, S., Zhao, Y., Shen, Y., Li, X., &amp; Gašević, D. (2025). <em>Beware of metacognitive laziness: Effects of generative artificial intelligence on learning motivation, processes, and performance</em>. British Journal of Educational Technology, 56, 489–530.</p>
+<p>Kreijkes, P., Kewenig, V., Kuvalja, M., Lee, M., Hofman, J. M., Vitello, S., Sellen, A., Rintel, S., Goldstein, D. G., Rothschild, D., Tankelevitch, L., &amp; Oates, T. (2026). <em>Effects of LLM use and note-taking on reading comprehension and memory: A randomised experiment in secondary schools</em>. Computers &amp; Education, 243, 105514.</p>
+<p>Lindo, M. R., &amp; Cutad, C. A. P. (2024). <em>Impact of generative AI on self-regulated learning and cognitive offloading</em>. IMCC Journal of Science, 4(2), 18–22.</p>
+<p>Naz, S., Sardar, S., &amp; Nawaz, I. Y. (2026). <em>Preserving cognitive ownership of academic writing in higher education: A sustainable hybrid pedagogical framework for reasoning-centred artificial intelligence integration</em>. Journal of Business and Digital Innovation, 1(1), 33–44.</p>
+<p>Siddiqui, M. N., Feliciano, V., Pea, R., &amp; Subramonyam, H. (2025). <em>AI in the writing process: How purposeful AI support fosters student writing</em>. International Conference on Artificial Intelligence in Education.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
